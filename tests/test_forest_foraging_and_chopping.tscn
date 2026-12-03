@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://tforest001"]
+
+[ext_resource type="Script" path="res://tests/test_forest_foraging_and_chopping.gd" id="1_test"]
+
+[node name="TestForestForagingAndChopping" type="Node"]
+script = ExtResource("1_test")

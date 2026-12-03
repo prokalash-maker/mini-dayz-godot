@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/radio_site.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/ee_dzr-sheet0.png" id="2_tex"]
+[ext_resource type="AudioStream" path="res://asset/media/effect/radio_noise.ogg" id="3_sfx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_search"]
+radius = 48.0
+
+[node name="RadioSite" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_search")
+
+[node name="AudioPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sfx")
+autoplay = true
+max_distance = 350.0

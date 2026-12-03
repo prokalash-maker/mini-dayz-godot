@@ -1,0 +1,84 @@
+[gd_scene load_steps=16 format=3 uid="uid://cgameworld001"]
+
+[ext_resource type="Script" path="res://scripts/world/game_world.gd" id="1_gw_scr"]
+[ext_resource type="PackedScene" uid="uid://dki55m34v67wp" path="res://environment/ground.tscn" id="2_ground"]
+[ext_resource type="PackedScene" uid="uid://bc0vqye7xndin" path="res://character/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://chudhud00001" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://dai086rmd3g3s" path="res://gui/inventory_ui.tscn" id="5_inv"]
+[ext_resource type="Script" path="res://scripts/loot/loot_system.gd" id="6_loot"]
+[ext_resource type="Script" path="res://scripts/combat/combat_manager.gd" id="7_combat"]
+[ext_resource type="Script" path="res://scripts/ai/ai_spawner.gd" id="8_spawner"]
+[ext_resource type="Script" path="res://scripts/survival/survival_system.gd" id="9_survival"]
+[ext_resource type="Script" path="res://scripts/world/chunk_manager.gd" id="10_chunk"]
+[ext_resource type="Script" path="res://scripts/world/day_night_cycle.gd" id="11_dn"]
+[ext_resource type="Script" path="res://scripts/world/weather_system.gd" id="12_weather"]
+[ext_resource type="PackedScene" uid="uid://cgameover0001" path="res://scenes/ui/game_over.tscn" id="13_go"]
+[ext_resource type="PackedScene" uid="uid://cminimap00001" path="res://scenes/ui/minimap.tscn" id="14_minimap"]
+[ext_resource type="PackedScene" uid="uid://cpausemenu001" path="res://scenes/ui/pause_menu.tscn" id="15_pause"]
+[ext_resource type="PackedScene" uid="uid://cperksui001" path="res://scenes/ui/perks_ui.tscn" id="16_perks"]
+[ext_resource type="PackedScene" uid="uid://radialmenu001" path="res://scenes/ui/radial_menu.tscn" id="17_radial"]
+[ext_resource type="PackedScene" uid="uid://ctrademodal01" path="res://scenes/ui/trade_modal.tscn" id="18_trade"]
+
+[node name="GameWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_gw_scr")
+
+[node name="DayNightCycle" type="CanvasModulate" parent="."]
+script = ExtResource("11_dn")
+
+[node name="WeatherSystem" type="Node2D" parent="."]
+script = ExtResource("12_weather")
+
+[node name="LootSystem" type="Node" parent="."]
+script = ExtResource("6_loot")
+
+[node name="CombatManager" type="Node" parent="."]
+script = ExtResource("7_combat")
+
+[node name="SurvivalSystem" type="Node" parent="."]
+script = ExtResource("9_survival")
+
+[node name="ChunkManager" type="Node" parent="."]
+script = ExtResource("10_chunk")
+
+[node name="Ground" parent="." instance=ExtResource("2_ground")]
+y_sort_enabled = true
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Items" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="AISpawner" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+script = ExtResource("8_spawner")
+
+[node name="Player" parent="Entities" instance=ExtResource("3_player")]
+position = Vector2(8160, 8160)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("4_hud")]
+
+[node name="InventoryUI" parent="CanvasLayer" instance=ExtResource("5_inv")]
+visible = false
+
+[node name="GameOverUI" parent="CanvasLayer" instance=ExtResource("13_go")]
+visible = false
+
+[node name="MinimapUI" parent="CanvasLayer" instance=ExtResource("14_minimap")]
+visible = false
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("15_pause")]
+visible = false
+
+[node name="PerksUI" parent="CanvasLayer" instance=ExtResource("16_perks")]
+visible = false
+
+[node name="RadialMenu" parent="CanvasLayer" instance=ExtResource("17_radial")]
+visible = false
+
+[node name="TradeModal" parent="CanvasLayer" instance=ExtResource("18_trade")]
+visible = false
+

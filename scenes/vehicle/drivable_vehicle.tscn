@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/drivable_vehicle.gd" id="1_veh"]
+[ext_resource type="Texture2D" path="res://asset/images/car/car_uaz_base-sheet0.png" id="2_uaz"]
+[ext_resource type="Texture2D" path="res://asset/images/effect/light_sprite-sheet0.png" id="3_light"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(68, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_act"]
+radius = 65.0
+
+[node name="DrivableVehicle" type="CharacterBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_veh")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_uaz")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Headlight" type="PointLight2D" parent="."]
+position = Vector2(35, 0)
+scale = Vector2(2.5, 1.2)
+color = Color(1, 0.95, 0.75, 0.85)
+texture = ExtResource("3_light")
+
+[node name="EngineAudio" type="AudioStreamPlayer2D" parent="."]
+max_distance = 800.0
+
+[node name="SfxAudio" type="AudioStreamPlayer2D" parent="."]
+max_distance = 800.0
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_act")

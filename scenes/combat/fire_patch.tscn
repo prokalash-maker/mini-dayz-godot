@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfirepatch0001"]
+
+[ext_resource type="Script" path="res://scripts/combat/fire_patch.gd" id="1_fire_scr"]
+[ext_resource type="AudioStream" uid="uid://8131i1l0o1mw" path="res://asset/media/environment/fireplace_loop.ogg" id="2_fire_snd"]
+[ext_resource type="Texture2D" uid="uid://2kbplj7cksf5" path="res://asset/images/environment/light_fireplace_color-sheet0.png" id="3_light_tex"]
+
+[sub_resource type="Curve" id="Curve_fire"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="FirePatch" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_fire_scr")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.55, 0.2, 1)
+energy = 0.8
+texture = ExtResource("3_light_tex")
+texture_scale = 1.2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_fire_snd")
+volume_db = -4.0
+autoplay = true
+max_distance = 600.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 35
+lifetime = 0.8
+emission_shape = 1
+emission_sphere_radius = 28.0
+gravity = Vector2(0, -50)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_fire")
+color = Color(1, 0.45, 0.05, 0.9)

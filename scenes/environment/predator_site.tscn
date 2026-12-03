@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/predator_site.gd" id="1_pred"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/ee_predator-sheet0.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://asset/images/effect/light_sprite-sheet0.png" id="3_laser"]
+[ext_resource type="AudioStream" path="res://asset/media/environment/pred.ogg" id="4_sfx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 240.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 16.0
+height = 42.0
+
+[node name="PredatorSite" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_pred")
+
+[node name="PredatorSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -18)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_sfx")
+max_distance = 1200.0
+
+[node name="Laser1" type="Sprite2D" parent="."]
+modulate = Color(1, 0.1, 0.1, 0.9)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_laser")
+
+[node name="Laser2" type="Sprite2D" parent="."]
+modulate = Color(1, 0.1, 0.1, 0.9)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_laser")
+
+[node name="Laser3" type="Sprite2D" parent="."]
+modulate = Color(1, 0.1, 0.1, 0.9)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_laser")

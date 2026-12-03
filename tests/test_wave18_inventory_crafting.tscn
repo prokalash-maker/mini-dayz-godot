@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c88inventcraft01"]
+
+[ext_resource type="Script" path="res://tests/test_wave18_inventory_crafting.gd" id="1_test"]
+
+[node name="TestWave18" type="Node2D"]
+script = ExtResource("1_test")

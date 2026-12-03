@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/buildings_hospital.tres" id="3_hosp_bld"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/cars.tres" id="4_cars"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="5_trees"]
+[ext_resource type="PackedScene" path="res://environment/building/small_shed.tscn" id="6_shed"]
+[ext_resource type="Script" path="res://environment/location_template/slot_pool.gd" id="7_pool"]
+
+[sub_resource type="Resource" id="Pool_shed"]
+script = ExtResource("7_pool")
+entries = Array[PackedScene]([ExtResource("6_shed")])
+
+[node name="Hospital17" instance=ExtResource("1_base")]
+category = 3
+
+[node name="Footprint" parent="." index="0"]
+
+[node name="HospitalMain" parent="Slots" index="0" instance=ExtResource("2_slot")]
+position = Vector2(510, 340)
+pool = ExtResource("3_hosp_bld")
+
+[node name="AmbulanceArea" parent="Slots" index="1" instance=ExtResource("2_slot")]
+position = Vector2(750, 750)
+pool = ExtResource("4_cars")
+
+[node name="Shed" parent="Slots" index="2" instance=ExtResource("2_slot")]
+position = Vector2(250, 750)
+pool = SubResource("Pool_shed")
+
+[node name="Tree1" parent="Slots" index="3" instance=ExtResource("2_slot")]
+position = Vector2(150, 300)
+pool = ExtResource("5_trees")
+
+[node name="Tree2" parent="Slots" index="4" instance=ExtResource("2_slot")]
+position = Vector2(870, 300)
+pool = ExtResource("5_trees")

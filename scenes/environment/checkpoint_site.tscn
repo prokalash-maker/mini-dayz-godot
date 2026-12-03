@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/checkpoint_site.gd" id="1_cp_scr"]
+[ext_resource type="Texture2D" path="res://asset/images/car/car_resp_truck-sheet0.png" id="2_truck"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/obst_barricade-sheet0.png" id="3_barr"]
+
+[node name="CheckpointSite" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_cp_scr")
+
+[node name="TruckWreck" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, -10)
+texture = ExtResource("2_truck")
+
+[node name="Barricade1" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(-55, 15)
+texture = ExtResource("3_barr")
+
+[node name="Barricade2" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(55, 15)
+texture = ExtResource("3_barr")

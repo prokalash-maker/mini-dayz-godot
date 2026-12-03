@@ -1,0 +1,1441 @@
+# ЗАДАЧА: СОЗДАТЬ ПОЛНОЦЕННУЮ 2D SURVIVAL GAME НА ОСНОВЕ ДВУХ ИСХОДНЫХ ПРОЕКТОВ MINI DAYZ
+
+## ИСХОДНЫЕ РЕПОЗИТОРИИ
+
+Используй два проекта как исходную техническую базу:
+
+SOURCE A:
+https://github.com/MeterPreter57/MiniDayZ-PC
+
+SOURCE B:
+https://github.com/011eh/minidayz
+
+НЕ нужно просто запустить один из них.
+
+НЕ нужно сделать HTML-обёртку.
+
+НЕ нужно делать очередной Canvas-прототип.
+
+Нужно провести технический аудит ОБОИХ проектов, определить сильные стороны каждого и создать на их основе НОВЫЙ, НОРМАЛЬНО АРХИТЕКТУРИЗИРОВАННЫЙ GODOT-ПРОЕКТ.
+
+---
+
+# ГЛАВНАЯ ЦЕЛЬ
+
+Создать полноценную 2D survival game в духе оригинального Mini DayZ:
+
+- top-down;
+- большой исследуемый мир;
+- процедурная генерация;
+- населённые пункты;
+- дороги;
+- леса;
+- поля;
+- промышленные зоны;
+- военные объекты;
+- здания;
+- интерьер зданий;
+- loot;
+- оружие;
+- инвентарь;
+- здоровье;
+- голод;
+- жажда;
+- температура;
+- выносливость;
+- зомби;
+- животные;
+- враждебные NPC;
+- стрельба;
+- melee combat;
+- AI;
+- день/ночь;
+- погода;
+- сохранения;
+- события;
+- транспортная/мировая инфраструктура при необходимости.
+
+Сначала игра должна полноценно работать на PC.
+
+ПОСЛЕ того как PC-версия будет стабильной и законченной, архитектура должна позволить адаптировать игру под Nintendo Switch.
+
+НЕ пытайся делать официальный Switch build на первом этапе.
+
+Сначала нужен качественный PC-проект.
+
+---
+
+# 1. КРИТИЧЕСКОЕ ПРАВИЛО
+
+НЕ СОЗДАВАЙ ИГРУ С НУЛЯ, ИГНОРИРУЯ ПРЕДОСТАВЛЕННЫЕ ИСХОДНИКИ.
+
+Сначала изучи оба проекта.
+
+Но также:
+
+НЕ КОПИРУЙ СЛЕПО ИХ АРХИТЕКТУРУ.
+
+Нужно определить:
+
+что уже работает;
+
+что можно перенести;
+
+что нужно переписать;
+
+что является placeholder;
+
+что является legacy-кодом;
+
+что относится к браузеру;
+
+что относится непосредственно к игровым механикам;
+
+что относится к UI;
+
+что относится к генерации мира;
+
+что относится к данным игры.
+
+---
+
+# 2. ПЕРВЫЙ ЭТАП — ПОЛНЫЙ АУДИТ
+
+Перед началом серьёзной разработки:
+
+клонируй оба репозитория локально.
+
+Проведи анализ:
+
+SOURCE A:
+
+- minidayz_1.4.1;
+- c2runtime.js;
+- data.js;
+- mods;
+- mods.js;
+- mods.json;
+- сохранения;
+- игровые данные;
+- ресурсы;
+- карты;
+- изображения;
+- аудио;
+- предметы;
+- персонажи;
+- NPC;
+- механики.
+
+SOURCE B:
+
+- project.godot;
+- world.tscn;
+- character;
+- environment;
+- gui;
+- item;
+- mechanics;
+- state;
+- status;
+- test;
+- todo;
+- dev_res.
+
+Составь таблицу:
+
+FEATURE
+SOURCE A
+SOURCE B
+BEST IMPLEMENTATION
+ACTION
+
+Например:
+
+Player
+Inventory
+Loot
+Weapons
+Combat
+Zombies
+NPC
+World
+Buildings
+Map
+Procedural generation
+Weather
+Day/Night
+AI
+Save system
+UI
+Audio
+Animation
+etc.
+
+НЕ ПИШИ НОВУЮ СИСТЕМУ, если одна из исходных систем уже предоставляет качественную реализацию.
+
+---
+
+# 3. GODOT — ОСНОВНОЙ ENGINE
+
+Итоговый проект должен быть:
+
+GODOT 4
+
+Godot должен стать ОСНОВНЫМ игровым движком.
+
+Не:
+
+HTML.
+
+Не:
+
+Electron.
+
+Не:
+
+browser Canvas.
+
+Не:
+
+DOM game.
+
+Не:
+
+SVG game.
+
+Не:
+
+JavaScript game wrapped into desktop application.
+
+Финальная PC-версия должна быть полноценным Godot application.
+
+---
+
+# 4. ИСПОЛЬЗУЙ SOURCE B КАК ОСНОВУ GODOT
+
+Репозиторий:
+
+011eh/minidayz
+
+уже содержит Godot-структуру.
+
+Используй её как отправную точку.
+
+Но не относись к ней как к готовой финальной игре.
+
+Проанализируй существующие:
+
+- scenes;
+- scripts;
+- nodes;
+- assets;
+- mechanics;
+- world;
+- GUI.
+
+После анализа реорганизуй проект так, чтобы он был пригоден для дальнейшего развития.
+
+---
+
+# 5. SOURCE A ИСПОЛЬЗУЙ КАК ИСТОЧНИК ОРИГИНАЛЬНОГО ПОВЕДЕНИЯ
+
+Репозиторий:
+
+MeterPreter57/MiniDayZ-PC
+
+используй для восстановления поведения оригинального Mini DayZ.
+
+Особенно исследуй:
+
+- gameplay logic;
+- item definitions;
+- loot tables;
+- weapon behaviour;
+- player statistics;
+- survival mechanics;
+- enemy behaviour;
+- world data;
+- map data;
+- save data;
+- events;
+- progression;
+- status effects;
+- item interactions.
+
+Если конкретная механика в SOURCE A работает корректнее, перенеси её поведение в Godot.
+
+НЕ пытайся запускать оригинальный browser runtime внутри Godot.
+
+Нужно ПЕРЕПИСАТЬ необходимую логику на GDScript/C# для Godot.
+
+---
+
+# 6. НИКАКОГО CANVAS GAME
+
+КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО строить игровой мир при помощи:
+
+- HTML Canvas;
+- canvas drawRect;
+- canvas drawCircle;
+- SVG;
+- CSS;
+- DOM;
+- текстовых placeholders;
+- геометрических фигур.
+
+Godot должен использовать:
+
+- Sprite2D;
+- AnimatedSprite2D;
+- TileMapLayer;
+- TileSet;
+- CharacterBody2D;
+- Area2D;
+- CollisionShape2D;
+- Navigation;
+- Camera2D;
+- AnimationPlayer;
+- GPUParticles2D;
+- PointLight2D;
+- CanvasModulate;
+- shaders при необходимости.
+
+---
+
+# 7. ГРАФИКА
+
+Цель:
+
+визуальный уровень полноценной pixel-art survival game.
+
+НЕ технический prototype.
+
+НЕ набор квадратов.
+
+НЕ debug graphics.
+
+НЕ цветные блоки.
+
+Игровой мир должен состоять из реальных:
+
+- terrain tiles;
+- buildings;
+- roads;
+- trees;
+- vegetation;
+- objects;
+- furniture;
+- weapons;
+- items;
+- characters;
+- zombies;
+- NPC;
+- effects.
+
+Если существующие ассеты из SOURCE B недостаточны:
+
+исследуй SOURCE A.
+
+Если этого недостаточно:
+
+найди подходящие open-source/free assets.
+
+Если и этого недостаточно:
+
+создай собственные assets.
+
+Проверяй лицензии каждого внешнего ресурса.
+
+---
+
+# 8. НЕ КОПИРУЙ ВНЕШНИЕ АССЕТЫ БЕЗ ПРОВЕРКИ ЛИЦЕНЗИИ
+
+Это особенно важно для будущего публичного релиза.
+
+Разделяй:
+
+1. Код.
+2. Игровые данные.
+3. Графические ассеты.
+4. Звуки.
+5. Музыку.
+6. Шрифты.
+
+Для каждого внешнего ресурса сохраняй информацию:
+
+source
+license
+author
+URL
+
+Создай:
+
+docs/ASSET_LICENSES.md
+
+---
+
+# 9. МИР
+
+Создай большой survival world.
+
+Мир должен содержать:
+
+- лес;
+- поля;
+- грунтовые дороги;
+- асфальтовые дороги;
+- деревни;
+- небольшие города;
+- промышленные зоны;
+- военные объекты;
+- заброшенные здания;
+- фермы;
+- склады;
+- заправки;
+- магазины;
+- больницы;
+- полицейские/военные здания;
+- различные точки интереса.
+
+НЕ создавай мир как случайную сетку.
+
+---
+
+# 10. ПРОЦЕДУРНАЯ ГЕНЕРАЦИЯ
+
+Создай seed-based procedural generation.
+
+Один seed должен создавать один и тот же мир.
+
+Архитектура:
+
+WORLD SEED
+↓
+BIOMES
+↓
+TERRAIN
+↓
+ROAD NETWORK
+↓
+SETTLEMENTS
+↓
+BUILDING PLACEMENT
+↓
+INTERIORS
+↓
+VEGETATION
+↓
+LOOT
+↓
+NPC
+↓
+ZOMBIES
+↓
+DECORATION
+
+Генерация должна быть детерминированной.
+
+---
+
+# 11. ДОРОГИ
+
+Это отдельная система.
+
+Дороги не должны быть случайными полосками.
+
+Создай:
+
+- main roads;
+- secondary roads;
+- dirt roads;
+- intersections;
+- curves;
+- dead ends;
+- paths to buildings.
+
+Road graph должен соединять населённые пункты и важные POI.
+
+---
+
+# 12. ПОСЕЛЕНИЯ
+
+Создай несколько типов:
+
+VILLAGE
+
+TOWN
+
+INDUSTRIAL
+
+MILITARY
+
+FARM
+
+HIGHWAY
+
+Каждый тип должен иметь свой набор зданий и плотность объектов.
+
+---
+
+# 13. ЗДАНИЯ
+
+Здания должны быть полноценными.
+
+Минимум:
+
+- exterior;
+- walls;
+- windows;
+- doors;
+- roof;
+- interior;
+- furniture;
+- containers;
+- loot points.
+
+Используй TileMap/TileSet или modular scenes.
+
+---
+
+# 14. LOOT SYSTEM
+
+Создай нормальную data-driven систему.
+
+Item definition должен содержать:
+
+- ID;
+- name;
+- category;
+- sprite;
+- stack size;
+- weight;
+- rarity;
+- condition;
+- effects;
+- use action.
+
+Loot tables:
+
+- residential;
+- medical;
+- military;
+- industrial;
+- food;
+- hunting;
+- police;
+- survivor;
+- random world loot.
+
+Loot должен зависеть от типа локации.
+
+---
+
+# 15. ОРУЖИЕ
+
+Создай data-driven weapons.
+
+Параметры:
+
+- damage;
+- range;
+- fire rate;
+- magazine;
+- ammo type;
+- reload time;
+- accuracy;
+- recoil;
+- durability;
+- sound;
+- sprite;
+- animation.
+
+Поддержать:
+
+- melee;
+- pistol;
+- shotgun;
+- SMG;
+- rifle;
+- assault rifle.
+
+---
+
+# 16. COMBAT
+
+Перенеси и восстанови максимально близкое к оригиналу поведение Mini DayZ.
+
+Но архитектурно сделай систему расширяемой.
+
+Player:
+
+- aim;
+- attack;
+- shoot;
+- reload;
+- melee;
+- hit;
+- death.
+
+NPC:
+
+- detect;
+- chase;
+- attack;
+- retreat;
+- search;
+- patrol.
+
+Zombie:
+
+- idle;
+- wander;
+- detect;
+- chase;
+- attack;
+- lose target;
+- die.
+
+---
+
+# 17. AI
+
+AI должен использовать состояния.
+
+Например:
+
+IDLE
+PATROL
+SEARCH
+CHASE
+ATTACK
+FLEE
+DEAD
+
+Не создавать giant monolithic script.
+
+---
+
+# 18. SURVIVAL
+
+Поддержать:
+
+- health;
+- hunger;
+- thirst;
+- stamina;
+- temperature;
+- bleeding;
+- infection;
+- injuries;
+- status effects.
+
+Системы должны быть data-driven и независимыми.
+
+---
+
+# 19. DAY / NIGHT
+
+Создай полноценный цикл дня и ночи.
+
+Добавь:
+
+- изменение освещения;
+- изменение видимости;
+- ночные цвета;
+- фонари;
+- свет зданий;
+- опасность ночью.
+
+---
+
+# 20. WEATHER
+
+Архитектура должна позволять:
+
+- rain;
+- snow;
+- fog;
+- storms;
+- cloudy weather.
+
+Weather должен влиять на визуал и при необходимости на gameplay.
+
+---
+
+# 21. INVENTORY
+
+Нормальный inventory:
+
+- grid;
+- stacking;
+- drag & drop;
+- equipment;
+- weapon slots;
+- clothing;
+- backpack;
+- item inspection;
+- item use;
+- item drop.
+
+---
+
+# 22. SAVE SYSTEM
+
+Создай полноценное сохранение.
+
+Сохранять:
+
+- player;
+- inventory;
+- world seed;
+- world state;
+- loot state;
+- NPC state;
+- progression;
+- time;
+- weather;
+- player position.
+
+Используй versioned save format.
+
+Например:
+
+save_version: 1
+
+Чтобы будущие обновления не ломали старые saves.
+
+---
+
+# 23. PC CONTROLS
+
+На первом этапе:
+
+Keyboard + Mouse.
+
+Например:
+
+WASD
+Mouse
+E
+R
+Tab
+I
+1-9
+Shift
+Ctrl
+
+Но НЕ ЗАШИВАЙ управление непосредственно в игровые системы.
+
+Создай Input Map.
+
+---
+
+# 24. БУДУЩИЙ SWITCH
+
+Хотя сейчас игра тестируется на PC, архитектуру сразу готовь под Nintendo Switch.
+
+Нельзя создавать PC-only architecture.
+
+Все важные действия должны быть абстрагированы через Input Map.
+
+Будущая схема:
+
+Keyboard/Mouse
+        ↓
+Input abstraction
+        ↓
+Gameplay
+
+И в будущем:
+
+Switch controller
+        ↓
+Input abstraction
+        ↓
+Gameplay
+
+---
+
+# 25. SWITCH-FRIENDLY ARCHITECTURE
+
+С самого начала учитывай:
+
+- ограниченную память;
+- CPU;
+- GPU;
+- draw calls;
+- texture atlases;
+- batching;
+- object pooling;
+- chunk loading;
+- AI update frequency;
+- particle count;
+- world streaming.
+
+Но НЕ УБИВАЙ ГРАФИКУ заранее.
+
+Сначала нормальный PC build.
+
+После достижения стабильной PC-версии:
+
+PROFILE
+↓
+FIND BOTTLENECKS
+↓
+OPTIMIZE
+↓
+PREPARE CONSOLE BUILD
+
+---
+
+# 26. CHUNK SYSTEM
+
+Для большого мира сделай world chunks.
+
+Например:
+
+WORLD
+├── chunk_0_0
+├── chunk_0_1
+├── chunk_1_0
+├── chunk_1_1
+...
+
+Активными остаются только необходимые области вокруг игрока.
+
+Это должно помочь и PC, и будущему Switch.
+
+---
+
+# 27. АРХИТЕКТУРА ПРОЕКТА
+
+Организуй проект примерно так:
+
+project/
+│
+├── scenes/
+│   ├── world/
+│   ├── player/
+│   ├── npc/
+│   ├── zombie/
+│   ├── buildings/
+│   ├── items/
+│   └── ui/
+│
+├── scripts/
+│   ├── player/
+│   ├── ai/
+│   ├── combat/
+│   ├── inventory/
+│   ├── loot/
+│   ├── world/
+│   ├── procedural/
+│   ├── save/
+│   └── systems/
+│
+├── data/
+│   ├── items/
+│   ├── weapons/
+│   ├── loot_tables/
+│   ├── buildings/
+│   └── world/
+│
+├── assets/
+│   ├── characters/
+│   ├── zombies/
+│   ├── weapons/
+│   ├── items/
+│   ├── buildings/
+│   ├── environment/
+│   ├── tiles/
+│   ├── effects/
+│   └── ui/
+│
+├── world/
+│   ├── generators/
+│   ├── chunks/
+│   └── templates/
+│
+└── docs/
+
+Не обязательно копировать эту структуру буквально.
+
+Главное — получить модульную архитектуру.
+
+---
+
+# 28. НЕ ДЕЛАЙ ОДИН ОГРОМНЫЙ SCRIPT
+
+Запрещено создавать:
+
+Game.gd на 5000+ строк,
+который отвечает абсолютно за всё.
+
+Разделяй:
+
+PlayerController
+InventorySystem
+CombatSystem
+LootSystem
+WorldGenerator
+RoadGenerator
+SettlementGenerator
+AIController
+ZombieController
+SaveManager
+WeatherSystem
+DayNightSystem
+AudioManager
+UIManager
+
+и т.д.
+
+---
+
+# 29. ЭТАПЫ РАЗРАБОТКИ
+
+## PHASE 0 — AUDIT
+
+Только анализ.
+
+Ничего не ломать.
+
+Определить:
+
+что брать из SOURCE A;
+
+что брать из SOURCE B;
+
+что переписывать;
+
+что выбрасывать.
+
+---
+
+## PHASE 1 — GODOT FOUNDATION
+
+Создать чистый Godot project.
+
+Запуск.
+
+Main scene.
+
+Input Map.
+
+Game state.
+
+Basic save system.
+
+---
+
+## PHASE 2 — PLAYER
+
+Игрок.
+
+Movement.
+
+Animation.
+
+Collision.
+
+Camera.
+
+Stats.
+
+---
+
+## PHASE 3 — WORLD
+
+Terrain.
+
+TileMap.
+
+Buildings.
+
+Roads.
+
+Vegetation.
+
+POI.
+
+---
+
+## PHASE 4 — LOOT
+
+Items.
+
+Loot tables.
+
+Containers.
+
+Pickup.
+
+Inventory.
+
+---
+
+## PHASE 5 — COMBAT
+
+Weapons.
+
+Melee.
+
+Shooting.
+
+Damage.
+
+Ammo.
+
+Reload.
+
+---
+
+## PHASE 6 — AI
+
+Zombies.
+
+Bandits.
+
+Animals.
+
+States.
+
+Navigation.
+
+---
+
+## PHASE 7 — SURVIVAL
+
+Hunger.
+
+Thirst.
+
+Temperature.
+
+Bleeding.
+
+Disease.
+
+---
+
+## PHASE 8 — PROCEDURAL WORLD
+
+Seed.
+
+Biomes.
+
+Road network.
+
+Settlements.
+
+Buildings.
+
+Loot.
+
+NPC spawn.
+
+---
+
+## PHASE 9 — ATMOSPHERE
+
+Day/night.
+
+Weather.
+
+Lighting.
+
+Particles.
+
+Sound.
+
+---
+
+## PHASE 10 — SAVE
+
+Full persistent world.
+
+---
+
+## PHASE 11 — PC POLISH
+
+UI.
+
+Animation.
+
+Effects.
+
+Balancing.
+
+Performance.
+
+Bug fixing.
+
+---
+
+# 30. ПОСЛЕ КАЖДОЙ PHASE
+
+НЕ переходи автоматически к следующей системе, если текущая не работает.
+
+После каждой фазы:
+
+1. Run.
+2. Test.
+3. Inspect errors.
+4. Fix.
+5. Test again.
+6. Only then continue.
+
+---
+
+# 31. НЕ МАСКИРУЙ ПРОБЛЕМЫ
+
+Если какая-то система не работает:
+
+НЕ делай placeholder.
+
+НЕ отключай систему.
+
+НЕ делай fake implementation.
+
+НЕ пиши:
+
+"TODO".
+
+Если система необходима для текущей фазы — реализуй её.
+
+---
+
+# 32. ТЕСТЫ
+
+Создавай автоматические и ручные тесты для критических систем.
+
+Проверять:
+
+Player movement.
+
+Collision.
+
+Damage.
+
+Weapon firing.
+
+Ammo.
+
+Reload.
+
+Loot.
+
+Inventory.
+
+AI.
+
+Save/load.
+
+Procedural generation.
+
+Seed reproducibility.
+
+World chunk loading.
+
+---
+
+# 33. ВАЖНЕЙШИЙ ТЕСТ ПРОЦЕДУРНОЙ ГЕНЕРАЦИИ
+
+Запусти:
+
+seed = 12345
+
+Сгенерируй мир.
+
+Сохрани screenshot.
+
+Перезапусти игру.
+
+Снова:
+
+seed = 12345
+
+Мир должен быть идентичен или детерминированно эквивалентен.
+
+---
+
+# 34. ВИЗУАЛЬНЫЙ QA
+
+После появления playable build проверь игру глазами игрока.
+
+Игра НЕ должна выглядеть как:
+
+- техническая демонстрация;
+- набор квадратов;
+- набор случайных sprites;
+- debug scene.
+
+Она должна выглядеть как полноценная survival game.
+
+---
+
+# 35. НЕ УПРОЩАЙ МИР
+
+Особенно НЕ делать:
+
+одна большая зелёная плоскость;
+
+случайные дома;
+
+случайные деревья;
+
+случайные дороги.
+
+Должна быть композиция мира.
+
+Игрок должен понимать:
+
+где находится деревня;
+
+где дорога;
+
+где лес;
+
+где поле;
+
+где промышленная зона;
+
+где опасная зона;
+
+где военный объект.
+
+---
+
+# 36. ОРИГИНАЛЬНЫЙ GAMEPLAY — ПЕРВЫЙ ПРИОРИТЕТ
+
+Если есть конфликт:
+
+"сделать красиво"
+против
+"сделать правильно"
+
+сначала корректно перенеси gameplay.
+
+Но при этом НЕ используй примитивную графику как постоянную замену.
+
+---
+
+# 37. НЕ ЗАМЕНЯЙ РЕАЛЬНЫЕ ASSETS ПРИМИТИВАМИ
+
+Запрещено:
+
+"пока квадрат".
+
+Если для теста временно используется placeholder:
+
+он должен быть отмечен как TEMPORARY.
+
+И перед завершением соответствующей фазы его необходимо заменить.
+
+---
+
+# 38. DEBUG MODE
+
+Создай отдельный debug mode.
+
+Debug mode может отображать:
+
+- collision;
+- navigation;
+- AI states;
+- loot points;
+- chunk boundaries;
+- procedural generation data.
+
+Но debug graphics НЕ должны присутствовать в обычной игре.
+
+---
+
+# 39. FINAL PC BUILD
+
+В конце должна существовать:
+
+полностью запускаемая PC-версия.
+
+Она должна:
+
+- запускаться без editor;
+- создавать новый мир;
+- загружать сохранение;
+- перемещать игрока;
+- иметь working combat;
+- иметь working inventory;
+- иметь loot;
+- иметь enemies;
+- иметь survival systems;
+- иметь procedural world;
+- иметь day/night;
+- иметь нормальную графику;
+- не содержать debug placeholders.
+
+---
+
+# 40. ПОСЛЕ PC BUILD — SWITCH PREPARATION
+
+НЕ начинай Switch-порт раньше.
+
+Сначала:
+
+PC BUILD
+↓
+PLAYTEST
+↓
+BUGFIX
+↓
+PROFILING
+↓
+OPTIMIZATION
+↓
+CONTROLLER ABSTRACTION
+↓
+SWITCH PREPARATION
+
+---
+
+# 41. ЮРИДИЧЕСКАЯ ГРАНИЦА
+
+ВАЖНО.
+
+Эти репозитории являются фанатскими/неофициальными проектами.
+
+SOURCE B прямо указывает, что проект не является официальной Mini DAYZ игрой, не является авторизованным производным проектом и создан для обучения/развлечения.
+
+Поэтому НЕ предполагай автоматически, что:
+
+- оригинальные Mini DayZ assets;
+- название Mini DayZ;
+- оригинальная графика;
+- оригинальные звуки;
+- оригинальная музыка;
+- оригинальный код
+
+можно использовать для коммерческого релиза или публикации на Nintendo.
+
+Создай отдельный документ:
+
+docs/LEGAL_AND_ASSET_AUDIT.md
+
+В нём укажи:
+
+- происхождение каждого ресурса;
+- лицензию;
+- ограничения;
+- что можно использовать;
+- что необходимо заменить собственным asset;
+- что нельзя использовать для публичного релиза.
+
+Для публичной/коммерческой версии по возможности постепенно заменяй защищённые оригинальные материалы собственными или лицензированными ресурсами.
+
+---
+
+# 42. ВАЖНО: НЕ НУЖНО ПОВТОРЯТЬ MINI DAYZ ДОСЛОВНО
+
+Цель:
+
+НЕ сделать пиратский клон 1:1.
+
+Цель:
+
+создать собственную survival game, используя изучение двух проектов для восстановления и понимания механик.
+
+Сохрани сильные стороны gameplay:
+
+- survival;
+- exploration;
+- loot;
+- combat;
+- zombies;
+- procedural world;
+- resource management.
+
+Но архитектура и дальнейшее развитие должны позволять добавить собственные:
+
+- карты;
+- предметы;
+- оружие;
+- NPC;
+- события;
+- локации;
+- визуальный стиль;
+- баланс;
+- контент.
+
+---
+
+# 43. КРИТЕРИЙ УСПЕХА
+
+Я НЕ хочу получить:
+
+"ещё один прототип Mini DayZ".
+
+Я хочу получить:
+
+ПОЛНОЦЕННУЮ GODOT SURVIVAL GAME,
+
+которая:
+
+1. использует знания и рабочие части обоих исходных проектов;
+2. имеет нормальную Godot-архитектуру;
+3. выглядит как настоящая игра;
+4. имеет полноценный gameplay;
+5. имеет процедурный мир;
+6. имеет нормальные здания и дороги;
+7. имеет нормальные sprites;
+8. имеет рабочие combat/AI/loot/inventory;
+9. работает на PC;
+10. архитектурно подготовлена к будущей адаптации на Nintendo Switch.
+
+---
+
+# 44. ФИНАЛЬНЫЙ ОТЧЁТ
+
+После выполнения каждого крупного этапа показывай:
+
+- что изучено;
+- что перенесено из SOURCE A;
+- что перенесено из SOURCE B;
+- что переписано;
+- что создано с нуля;
+- какие assets используются;
+- какие проблемы обнаружены;
+- какие проблемы исправлены;
+- что ещё осталось.
+
+В конце создай:
+
+docs/ARCHITECTURE.md
+docs/MIGRATION.md
+docs/ASSET_LICENSES.md
+docs/LEGAL_AND_ASSET_AUDIT.md
+docs/SWITCH_PREPARATION.md
+
+---
+
+# ГЛАВНОЕ УКАЗАНИЕ
+
+НЕ ПЫТАЙСЯ СДЕЛАТЬ ВСЁ ЗА ОДИН ПРОХОД.
+
+СНАЧАЛА ПРОВЕДИ АУДИТ.
+
+ПОТОМ СОЗДАЙ ПРАВИЛЬНЫЙ GODOT FOUNDATION.
+
+ПОТОМ ПОЭТАПНО ПЕРЕНОСИ МЕХАНИКИ.
+
+ПОСЛЕ КАЖДОЙ СИСТЕМЫ — ТЕСТ.
+
+НЕ СОХРАНЯЙ CANVAS-АРХИТЕКТУРУ ПРОСТО ПОТОМУ, ЧТО ОНА УЖЕ СУЩЕСТВУЕТ.
+
+ЕСЛИ СУЩЕСТВУЮЩИЙ КОД МЕШАЕТ ПОЛУЧИТЬ НОРМАЛЬНУЮ GODOT ИГРУ — ПЕРЕПИШИ ЕГО.
+
+ЕСЛИ НУЖНО ВЫБРОСИТЬ НЕУДАЧНЫЙ КОД — ВЫБРОСИ.
+
+ЕСЛИ НУЖНО СОЗДАТЬ СИСТЕМУ ЗАНОВО — СОЗДАЙ.
+
+НЕ ПРИНИМАЙ "ИГРА ЗАПУСКАЕТСЯ" ЗА КРИТЕРИЙ ГОТОВНОСТИ.
+
+КРИТЕРИЙ — ПОЛНОЦЕННАЯ, ИГРАЕМАЯ, СТАБИЛЬНАЯ GODOT SURVIVAL GAME С НОРМАЛЬНОЙ ГРАФИКОЙ И АРХИТЕКТУРОЙ, КОТОРУЮ МОЖНО БУДЕТ ПОСЛЕ PC-ТЕСТИРОВАНИЯ АДАПТИРОВАТЬ ПОД SWITCH.

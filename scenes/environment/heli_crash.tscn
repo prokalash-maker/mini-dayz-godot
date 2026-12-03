@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://chelicrash0001"]
+
+[ext_resource type="Script" path="res://scripts/environment/heli_crash.gd" id="1_hel_scr"]
+[ext_resource type="Texture2D" uid="uid://q1am4f36o2uc" path="res://asset/images/environment/heli_crash-sheet0.png" id="2_hel_tex"]
+[ext_resource type="AudioStream" uid="uid://8131i1l0o1mw" path="res://asset/media/environment/fireplace_loop.ogg" id="3_hel_snd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_solid"]
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 70.0
+
+[node name="HeliCrash" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_hel_scr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_hel_tex")
+offset = Vector2(0, -20)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_solid")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="SmokeParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-20, -25)
+amount = 40
+lifetime = 2.5
+emission_shape = 1
+emission_sphere_radius = 16.0
+gravity = Vector2(15, -60)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 4.0
+scale_amount_max = 9.0
+color = Color(0.15, 0.15, 0.15, 0.75)
+
+[node name="FireParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-20, -25)
+amount = 25
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 10.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(1, 0.45, 0.1, 0.85)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_hel_snd")
+volume_db = -4.0
+max_distance = 1200.0

@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://cairdrop000001"]
+
+[ext_resource type="Script" path="res://scripts/environment/airdrop.gd" id="1_air_scr"]
+[ext_resource type="Texture2D" uid="uid://caycycdqevys4" path="res://asset/images/environment/airdrop.png" id="2_air_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_solid"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 48.0
+
+[node name="Airdrop" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_air_scr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_air_tex")
+offset = Vector2(0, -60)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_solid")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="SmokeParticles" type="CPUParticles2D" parent="."]
+amount = 35
+lifetime = 2.0
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector2(25, -70)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color = Color(1, 0.2, 0.2, 0.8)

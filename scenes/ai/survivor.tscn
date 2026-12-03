@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://csurvivor0001"]
+
+[ext_resource type="Script" path="res://scripts/ai/survivor_ai.gd" id="1_surv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_surv"]
+radius = 8.0
+
+[node name="Survivor" type="CharacterBody2D"]
+y_sort_enabled = true
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_surv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_surv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="WeaponSprite" type="Sprite2D" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+max_distance = 600.0

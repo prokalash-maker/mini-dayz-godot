@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvyg75n4e21qx"]
+
+[ext_resource type="Script" path="res://scripts/environment/biowaste_zone.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/images/ee_biowaste-sheet0.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rad"]
+radius = 80.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_loot"]
+radius = 28.0
+
+[node name="BiowasteZone" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="RadiationArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RadiationArea"]
+shape = SubResource("CircleShape2D_rad")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_loot")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.2, 1.2, 0.4, 0.7)
+energy = 1.2
+texture_scale = 2.0

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://btestspriteframes01"]
+
+[ext_resource type="Script" path="res://tests/test_sprite_frames.gd" id="1_test_scr"]
+
+[node name="TestSpriteFrames" type="Node"]
+script = ExtResource("1_test_scr")

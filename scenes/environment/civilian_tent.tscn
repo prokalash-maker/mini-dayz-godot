@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctent00000001"]
+
+[ext_resource type="Script" path="res://scripts/environment/civilian_tent.gd" id="1_tent_scr"]
+[ext_resource type="Texture2D" uid="uid://b1kygg7lbq785" path="res://asset/images/environment/civilian_tent-sheet0.png" id="2_tent_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(80, 50)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shelter"]
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 65.0
+
+[node name="CivilianTent" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_tent_scr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tent_tex")
+offset = Vector2(0, -20)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="ShelterArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShelterArea"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_shelter")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, 0)
+shape = SubResource("CircleShape2D_interact")

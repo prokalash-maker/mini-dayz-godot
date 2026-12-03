@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3]
+
+[ext_resource type="Script" path="res://environment/location_template/slot_pool.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://environment/building/city_house_1.tscn" id="2_h1"]
+[ext_resource type="PackedScene" path="res://environment/building/city_house_2.tscn" id="3_h2"]
+[ext_resource type="PackedScene" path="res://environment/building/city_house_3.tscn" id="4_h3"]
+[ext_resource type="PackedScene" path="res://environment/building/city_house_4.tscn" id="5_h4"]
+[ext_resource type="PackedScene" path="res://environment/building/police_station.tscn" id="6_police"]
+[ext_resource type="PackedScene" path="res://environment/building/gunshop.tscn" id="7_gunshop"]
+[ext_resource type="PackedScene" path="res://environment/building/supermarket.tscn" id="8_market"]
+
+[resource]
+script = ExtResource("1_script")
+entries = Array[PackedScene]([ExtResource("2_h1"), ExtResource("3_h2"), ExtResource("4_h3"), ExtResource("5_h4"), ExtResource("6_police"), ExtResource("7_gunshop"), ExtResource("8_market")])

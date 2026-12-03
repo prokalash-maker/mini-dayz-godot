@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/buildings_military.tres" id="3_mil_bld"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/cars.tres" id="4_cars"]
+[ext_resource type="PackedScene" path="res://environment/objects/tower.tscn" id="5_tower"]
+[ext_resource type="Script" path="res://environment/location_template/slot_pool.gd" id="6_pool"]
+
+[sub_resource type="Resource" id="Pool_tower"]
+script = ExtResource("6_pool")
+entries = Array[PackedScene]([ExtResource("5_tower")])
+
+[node name="Military17" instance=ExtResource("1_base")]
+category = 2
+
+[node name="Footprint" parent="." index="0"]
+
+[node name="Building1" parent="Slots" index="0" instance=ExtResource("2_slot")]
+position = Vector2(280, 260)
+pool = ExtResource("3_mil_bld")
+
+[node name="Building2" parent="Slots" index="1" instance=ExtResource("2_slot")]
+position = Vector2(720, 260)
+pool = ExtResource("3_mil_bld")
+
+[node name="Building3" parent="Slots" index="2" instance=ExtResource("2_slot")]
+position = Vector2(500, 750)
+pool = ExtResource("3_mil_bld")
+
+[node name="Watchtower1" parent="Slots" index="3" instance=ExtResource("2_slot")]
+position = Vector2(140, 140)
+pool = SubResource("Pool_tower")
+
+[node name="Watchtower2" parent="Slots" index="4" instance=ExtResource("2_slot")]
+position = Vector2(880, 880)
+pool = SubResource("Pool_tower")
+
+[node name="Vehicle" parent="Slots" index="5" instance=ExtResource("2_slot")]
+position = Vector2(480, 480)
+pool = ExtResource("4_cars")

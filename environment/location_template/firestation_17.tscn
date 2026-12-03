@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/buildings_firestation.tres" id="3_fire_bld"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/cars.tres" id="4_cars"]
+[ext_resource type="PackedScene" path="res://environment/objects/waterpump.tscn" id="5_pump"]
+[ext_resource type="PackedScene" path="res://environment/building/garage_brown.tscn" id="6_garage"]
+[ext_resource type="Script" path="res://environment/location_template/slot_pool.gd" id="7_pool"]
+
+[sub_resource type="Resource" id="Pool_pump"]
+script = ExtResource("7_pool")
+entries = Array[PackedScene]([ExtResource("5_pump")])
+
+[sub_resource type="Resource" id="Pool_garage"]
+script = ExtResource("7_pool")
+entries = Array[PackedScene]([ExtResource("6_garage")])
+
+[node name="Firestation17" instance=ExtResource("1_base")]
+category = 4
+
+[node name="Footprint" parent="." index="0"]
+
+[node name="FireStationMain" parent="Slots" index="0" instance=ExtResource("2_slot")]
+position = Vector2(510, 340)
+pool = ExtResource("3_fire_bld")
+
+[node name="Garage" parent="Slots" index="1" instance=ExtResource("2_slot")]
+position = Vector2(250, 750)
+pool = SubResource("Pool_garage")
+
+[node name="Vehicles" parent="Slots" index="2" instance=ExtResource("2_slot")]
+position = Vector2(750, 750)
+pool = ExtResource("4_cars")
+
+[node name="WaterPump" parent="Slots" index="3" instance=ExtResource("2_slot")]
+position = Vector2(500, 700)
+pool = SubResource("Pool_pump")

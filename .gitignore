@@ -1,0 +1,14 @@
+# Godot 4 cache & local engine/build artifacts
+.godot/
+builds/
+Godot_v4.7.2-stable_mono_win64/
+temp_switch_zip/
+export_templates/
+*.zip
+*.pck
+
+# Local debug/test/scratch outputs
+test_play_save
+debug_diag.txt
+out_features.txt
+scratch_*.js

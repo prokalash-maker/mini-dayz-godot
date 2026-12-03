@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://testwave16features01"]
+
+[ext_resource type="Script" path="res://tests/test_wave16_features.gd" id="1_test_scr"]
+
+[node name="TestWave16Features" type="Node"]
+script = ExtResource("1_test_scr")

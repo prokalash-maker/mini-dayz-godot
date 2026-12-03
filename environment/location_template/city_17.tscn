@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/houses_city.tres" id="3_city_houses"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/cars.tres" id="4_cars"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="5_trees"]
+
+[node name="City17" instance=ExtResource("1_base")]
+category = 1
+
+[node name="Footprint" parent="." index="0"]
+
+[node name="Building1" parent="Slots" index="0" instance=ExtResource("2_slot")]
+position = Vector2(250, 250)
+pool = ExtResource("3_city_houses")
+
+[node name="Building2" parent="Slots" index="1" instance=ExtResource("2_slot")]
+position = Vector2(750, 250)
+pool = ExtResource("3_city_houses")
+
+[node name="Building3" parent="Slots" index="2" instance=ExtResource("2_slot")]
+position = Vector2(250, 750)
+pool = ExtResource("3_city_houses")
+
+[node name="Building4" parent="Slots" index="3" instance=ExtResource("2_slot")]
+position = Vector2(750, 750)
+pool = ExtResource("3_city_houses")
+
+[node name="Car1" parent="Slots" index="4" instance=ExtResource("2_slot")]
+position = Vector2(450, 380)
+pool = ExtResource("4_cars")
+
+[node name="Car2" parent="Slots" index="5" instance=ExtResource("2_slot")]
+position = Vector2(570, 640)
+pool = ExtResource("4_cars")
+
+[node name="Tree1" parent="Slots" index="6" instance=ExtResource("2_slot")]
+position = Vector2(100, 500)
+pool = ExtResource("5_trees")
+
+[node name="Tree2" parent="Slots" index="7" instance=ExtResource("2_slot")]
+position = Vector2(920, 500)
+pool = ExtResource("5_trees")

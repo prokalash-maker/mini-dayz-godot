@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdiag001"]
+
+[ext_resource type="Script" path="res://tests/test_diag.gd" id="1_test_scr"]
+
+[node name="TestDiag" type="Node"]
+script = ExtResource("1_test_scr")

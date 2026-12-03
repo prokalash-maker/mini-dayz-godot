@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://cflare00000001"]
+
+[ext_resource type="Script" path="res://scripts/combat/flare_entity.gd" id="1_flr_scr"]
+[ext_resource type="Texture2D" uid="uid://bmm24t1t2kg6w" path="res://asset/images/item/flare.png" id="2_flr_tex"]
+[ext_resource type="AudioStream" uid="uid://4q0w5n1vw2v6" path="res://asset/media/environment/flare_burn.ogg" id="3_flr_snd"]
+[ext_resource type="Texture2D" uid="uid://2kbplj7cksf5" path="res://asset/images/environment/light_fireplace_color-sheet0.png" id="4_light_tex"]
+
+[sub_resource type="Curve" id="Curve_smoke"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="FlareEntity" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_flr_scr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_flr_tex")
+offset = Vector2(0, -4)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.15, 0.1, 1)
+energy = 1.2
+texture = ExtResource("4_light_tex")
+texture_scale = 1.8
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_flr_snd")
+volume_db = -2.0
+autoplay = true
+max_distance = 800.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 25
+lifetime = 1.2
+emission_shape = 1
+emission_sphere_radius = 4.0
+gravity = Vector2(0, -35)
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+scale_amount_curve = SubResource("Curve_smoke")
+color = Color(1, 0.25, 0.15, 0.8)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MeleeWeaponResource" format=3 uid="uid://c8m3s2v4u7l15"]
+
+[ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_yy2cx"]
+[ext_resource type="Texture2D" uid="uid://5oia8fbakmbg" path="res://asset/images/equipment/weapon/melee/fire_axe.png" id="2_ownm5"]
+
+[resource]
+script = ExtResource("1_yy2cx")
+crit_chance = 0.35
+block_chance = 0.2
+min_damage = 54
+max_damage = 60
+run_penalty = 2
+attack_rate = 1.4
+wear_per_use = 0.1
+id = 155
+item_name = &"Splitting Axe"
+texture = ExtResource("2_ownm5")

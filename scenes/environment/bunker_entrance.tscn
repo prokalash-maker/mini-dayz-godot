@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bunkerentrance001"]
+
+[ext_resource type="Script" path="res://scripts/environment/bunker_entrance.gd" id="1_bunker_scr"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/bunker/bunker_entrance-sheet0.png" id="2_entrance_tex"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/bunker/bunker_door-sheet0.png" id="3_door_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(96, 44)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 48.0
+
+[node name="BunkerEntrance" type="StaticBody2D"]
+y_sort_enabled = true
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_bunker_scr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_entrance_tex")
+
+[node name="BlastDoor" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+texture = ExtResource("3_door_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, 16)
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="AudioPlayer2D" type="AudioStreamPlayer2D" parent="."]
+bus = &"Master"
+max_distance = 600.0

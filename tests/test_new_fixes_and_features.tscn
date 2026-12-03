@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://btestnewfixes01"]
+
+[ext_resource type="Script" path="res://tests/test_new_fixes_and_features.gd" id="1_test_scr"]
+
+[node name="TestNewFixesAndFeatures" type="Node"]
+script = ExtResource("1_test_scr")

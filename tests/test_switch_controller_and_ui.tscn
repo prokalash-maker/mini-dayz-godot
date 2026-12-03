@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://tswitch001"]
+
+[ext_resource type="Script" path="res://tests/test_switch_controller_and_ui.gd" id="1_test"]
+
+[node name="TestSwitchControllerAndUI" type="Node"]
+script = ExtResource("1_test")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfencev0obs00"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://cbbpn7gnxrr7p" path="res://asset/images/environment/fence_vertical-sheet0.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 24, 113)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6p8js"]
+radius = 7.0
+height = 66.0
+
+[node name="FenceV" unique_id=1102734267 instance=ExtResource("1_base")]
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+position = Vector2(-1, 33)
+texture = SubResource("AtlasTexture_v")
+offset = Vector2(-4, -113)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+shape = SubResource("CapsuleShape2D_6p8js")

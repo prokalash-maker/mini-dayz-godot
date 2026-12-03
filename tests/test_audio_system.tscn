@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://btestaudiosystem01"]
+
+[ext_resource type="Script" path="res://tests/test_audio_system.gd" id="1_test_scr"]
+
+[node name="TestAudioSystem" type="Node"]
+script = ExtResource("1_test_scr")
